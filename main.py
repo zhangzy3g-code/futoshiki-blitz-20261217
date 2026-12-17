@@ -40,6 +40,7 @@ def solve(n, grid, cons):
         lt[a].append(b)
         gt[b].append(a)
     deg = [len(lt[i]) + len(gt[i]) for i in range(m)]
+    max_deg = max(deg) if deg else 0
     dom0 = [full] * m
     seed = []
     seen = bytearray(m)
@@ -159,6 +160,8 @@ def solve(n, grid, cons):
                 if best_key is None or key < best_key:
                     best_key = key
                     best = i
+                    if key[0] == 2 and deg[i] == max_deg:
+                        break
         if best < 0:
             return dom
         d = dom[best]
